@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXON BODY — Tactical Bodycam FPS (Ursina Engine)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <body>
+<div id="boot-glitch" class="boot-glitch" aria-hidden="true"></div>
+
+<div class="bodycam-hud">
+    <div class="rec-status"><span class="rec-dot"></span> REC &bull; AXON BODY 4</div>
+    <div class="rec-time" id="bodycam-clock">2026-12-07 01:58:00 REC</div>
+</div>
+
+<div class="cam-corners" aria-hidden="true">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+</div>
+
+<header class="full-header">
+    <a href="#sec-about" class="logo" onclick="setActive('btn-about', true)">AXON <span>BODY</span></a>
+    <nav class="nav-tabs" id="nav-tabs">
+        <div class="nav-slider" id="nav-slider"></div>
+        <a href="#sec-about" id="btn-about" class="nav-btn active" onclick="setActive('btn-about', true)">Об игре</a>
+        <a href="#sec-features" id="btn-features" class="nav-btn" onclick="setActive('btn-features', true)">Особенности</a>
+        <a href="#sec-specs" id="btn-specs" class="nav-btn" onclick="setActive('btn-specs', true)">Требования</a>
+        <a href="#sec-play" id="btn-play" class="nav-btn" onclick="setActive('btn-play', true)">Скачать</a>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="sec-about" class="section-block">
+        <div class="card hero-card">
+            <div class="badge">URSINA ENGINE &bull; LOW-END PC READY</div>
+            <h1>AXON BODY</h1>
+            <p>Тактический шутер от первого лица с видом от нагрудной камеры, созданный на лёгком движке <strong>Ursina Engine</strong>. Игра разработана специально для слабых ПК и ноутбуков — запускается за секунды, не требует топовой видеокарты и выдаёт высокий FPS.</p>
+
+            <div class="ea-notice">
+                <strong>Внимание:</strong> игра находится на стадии раннего доступа и не гарантирует высококачественного геймплея. В текущей сборке возможны баги, недоработки и изменения механик.
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="#sec-play" class="cta-btn" onclick="setActive('btn-play', true)">Скачать билд</a>
+                <a href="#sec-features" class="sec-btn" onclick="setActive('btn-features', true)">Особенности игры</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-features" class="section-block">
+        <div class="card">
+            <h2>Ключевые особенности</h2>
+            <div class="grid">
+                <div class="box">
+                    <h4>Оптимизация для слабых ПК</h4>
+                    <p>Минимальная нагрузка на процессор и видеокарту за счёт лёгкого движка Ursina Engine и продуманной геометрии уровней.</p>
+                </div>
+                <div class="box">
+                    <h4>Вид с нательной камеры</h4>
+                    <p>Динамическая тряска камеры при ходьбе и стрельбе, тактический фонарик, эффект объектива и отсутствие лишнего интерфейса.</p>
+                </div>
+                <div class="box">
+                    <h4>Реалистичная стрельба</h4>
+                    <p>Свободное прицеливание оружием без классического крестика по центру экрана, отдача и ближний бой в помещениях.</p>
+                </div>
+                <div class="box">
+                    <h4>Мгновенный запуск</h4>
+                    <p>Никаких громоздких установщиков и десятков гигабайт шейдеров — распаковал архив и сразу зашёл в рейд.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-controls" class="section-block reveal">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;">Управление в игре</h2>
+                <span class="badge" style="margin:0;">Нажми клавишу на клавиатуре для проверки</span>
+            </div>
+            <div class="keys-grid">
+                <div class="key-card" data-key="KeyW">
+                    <kbd>W A S D</kbd>
+                    <span>Передвижение</span>
+                </div>
+                <div class="key-card" data-key="ShiftLeft">
+                    <kbd>SHIFT</kbd>
+                    <span>Тактический бег</span>
+                </div>
+                <div class="key-card" data-key="KeyF">
+                    <kbd>F</kbd>
+                    <span>Фонарик на оружии</span>
+                </div>
+                <div class="key-card" data-key="KeyR">
+                    <kbd>R</kbd>
+                    <span>Перезарядка / Проверка магазина</span>
+                </div>
+                <div class="key-card" data-key="KeyQ">
+                    <kbd>Q / E</kbd>
+                    <span>Наклоны из-за укрытия</span>
+                </div>
+                <div class="key-card" data-key="KeyC">
+                    <kbd>C / CTRL</kbd>
+                    <span>Присесть / Тихий шаг</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-screens" class="section-block">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;">Кадры с нагрудной камеры</h2>
+                <span class="badge" style="margin:0;">Кликни для увеличения</span>
+            </div>
+
+            <div class="screens-grid">
+                <div class="screen-item" onclick="openLightbox(this, 'images/screen1.jpg', 'CAM_01 // Зачистка коридора')">
+                    <img src="images/screen1.jpg" alt="Скриншот 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screen-placeholder" style="display:none;">
+                        <span>CAM_01 // NO SIGNAL</span>
+                        <small>Положи файл images/screen1.jpg</small>
+                    </div>
+                    <div class="screen-caption">CAM_01 // Зачистка коридора</div>
+                </div>
+
+                <div class="screen-item" onclick="openLightbox(this, 'images/screen2.jpg', 'CAM_02 // Тактический фонарик')">
+                    <img src="images/screen2.jpg" alt="Скриншот 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screen-placeholder" style="display:none;">
+                        <span>CAM_02 // NO SIGNAL</span>
+                        <small>Положи файл images/screen2.jpg</small>
+                    </div>
+                    <div class="screen-caption">CAM_02 // Тактический фонарик</div>
+                </div>
+
+                <div class="screen-item" onclick="openLightbox(this, 'images/screen3.jpg', 'CAM_03 // Осмотр периметра')">
+                    <img src="images/screen3.jpg" alt="Скриншот 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screen-placeholder" style="display:none;">
+                        <span>CAM_03 // NO SIGNAL</span>
+                        <small>Положи файл images/screen3.jpg</small>
+                    </div>
+                    <div class="screen-caption">CAM_03 // Осмотр периметра</div>
+                </div>
+
+                <div class="screen-item" onclick="openLightbox(this, 'images/screen4.jpg', 'CAM_04 // Огневой контакт')">
+                    <img src="images/screen4.jpg" alt="Скриншот 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="screen-placeholder" style="display:none;">
+                        <span>CAM_04 // NO SIGNAL</span>
+                        <small>Положи файл images/screen4.jpg</small>
+                    </div>
+                    <div class="screen-caption">CAM_04 // Огневой контакт</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-specs" class="section-block">
+        <div class="card">
+            <h2>Системные требования</h2>
+            <div class="specs-grid">
+                <div class="spec-col">
+                    <h4>Минимальные (для слабых ПК)</h4>
+                    <ul>
+                        <li><strong>ОС:</strong> Windows 7 / 8 / 10 / 11</li>
+                        <li><strong>Процессор:</strong> Intel Core i3 / Pentium / AMD Athlon (2 ядра)</li>
+                        <li><strong>Оперативная память:</strong> 4 GB RAM</li>
+                        <li><strong>Видеокарта:</strong> Встроенная Intel HD Graphics / любая с OpenGL 3.3+</li>
+                        <li><strong>Место на диске:</strong> 500 MB</li>
+                    </ul>
+                </div>
+                <div class="spec-col">
+                    <h4>Рекомендуемые (стабильные 60+ FPS)</h4>
+                    <ul>
+                        <li><strong>ОС:</strong> Windows 10 / 11 (64-bit)</li>
+                        <li><strong>Процессор:</strong> Intel Core i5 / Ryzen 3 и выше</li>
+                        <li><strong>Оперативная память:</strong> 8 GB RAM</li>
+                        <li><strong>Видеокарта:</strong> NVIDIA GTX 750 Ti / GTX 1050 / Vega 8</li>
+                        <li><strong>Место на диске:</strong> 1 GB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-play" class="section-block">
+        <div class="card">
+            <div class="badge">BUILD 0.1 &bull; URSINA ENGINE</div>
+            <h2>Скачать Axon Body</h2>
+            <p>Лёгкая сборка для слабых компьютеров. Скачай архив, распакуй в любую папку и запусти исполняемый файл игры.</p>
+            <a href="#" class="cta-btn" onclick="alert('Файл сборки ещё не прикреплён к кнопке.'); return false;">Скачать Axon Body (Windows)</a>
+        </div>
+    </section>
+</div>
+    <section id="sec-devlog" class="section-block">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0;">Журнал обновлений (Devlog)</h2>
+                <span class="badge" style="margin:0;">Актуальный билд: v0.1</span>
+            </div>
+
+            <div class="devlog-list">
+                <div class="devlog-item">
+                    <div class="devlog-head">
+                        <span class="devlog-ver">v0.1 — Первый публичный тест</span>
+                        <span class="devlog-date">Декабрь 2026</span>
+                    </div>
+                    <ul>
+                        <li>Базовая система камеры от первого лица с эффектом нагрудного объектива.</li>
+                        <li>Реализована стрельба без центрального прицела, отдача и тактический фонарик.</li>
+                        <li>Оптимизация освещения и геометрии для стабильной работы на встроенных видеокартах.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-left">
+            <strong>AXON <span>BODY</span></strong> &bull; Построено на Ursina Engine (Python)
+        </div>
+                <div class="footer-links">
+            <a href="#sec-about" onclick="setActive('btn-about', true)">Наверх</a>
+            <a href="#" target="_blank">Discord</a>
+            <a href="#" target="_blank">Telegram</a>
+        </div>
+
+    </footer>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+        <button type="button" class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+        <img id="lightbox-img" src="" alt="Скриншот">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
